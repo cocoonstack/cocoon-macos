@@ -104,6 +104,8 @@ func (s Spec) Args() []string {
 		if s.VNCPass != "" {
 			vnc += ",password=on" // macOS Screen Sharing can't use QEMU's bare "None" auth
 		}
+		// -k en-us maps received VNC keysyms through the en-US keymap so shifted keys aren't dropped
+		// (the guacamole "keyboard garbled" bug: V->v, &->7).
 		a = append(a, "-k", "en-us", "-display", "none", "-vnc", vnc)
 	}
 	if s.MonSock != "" {

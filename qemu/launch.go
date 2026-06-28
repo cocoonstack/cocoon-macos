@@ -104,7 +104,7 @@ func (s Spec) Args() []string {
 		if s.VNCPass != "" {
 			vnc += ",password=on" // macOS Screen Sharing can't use QEMU's bare "None" auth
 		}
-		a = append(a, "-display", "none", "-vnc", vnc)
+		a = append(a, "-k", "en-us", "-display", "none", "-vnc", vnc)
 	}
 	if s.MonSock != "" {
 		a = append(a, "-monitor", "unix:"+s.MonSock+",server,nowait")
